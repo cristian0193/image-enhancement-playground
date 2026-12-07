@@ -1,7 +1,9 @@
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.routes import health, images, process, techniques
 
@@ -26,6 +28,14 @@ app.include_router(images.router)
 app.include_router(process.router)
 
 
-@app.get("/")
-def root():
-    return {"message": "Fotografía Mejorada API", "version": "1.0.0", "docs": "/docs"}
+# Si existe el build del frontend (npm run build), se sirve desde el mismo puerto:
+# permite compartir la app completa con un solo puerto/URL (p. ej. tras un túnel).
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+
+if FRONTEND_DIST.exists():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")
+else:
+
+    @app.get("/")
+    def root():
+        return {"message": "Fotografía Mejorada API", "version": "1.0.0", "docs": "/docs"}

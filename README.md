@@ -63,6 +63,9 @@ npm install
 npm run dev                           # http://localhost:5173
 ```
 
+**Un solo puerto (para compartir):** tras `npm run build` en `frontend/`, el backend sirve también la interfaz en `http://127.0.0.1:8000`;
+así basta exponer ese puerto (p. ej. con un túnel como `cloudflared tunnel --url http://127.0.0.1:8000`) para enseñar la app completa.
+
 Tests: `cd backend; venv\Scripts\python -m pytest -q` (ejecuta todas las técnicas sobre las imágenes de ejemplo y prueba la API).
 
 ## Cómo se usa
